@@ -49,6 +49,11 @@ Everything to date; Concord's history begins 2026-10 with the commits below.
 
 ### Added
 
+- Tagged releases (#909): pushing a `vX.Y.Z` tag runs `.github/workflows/release.yml`, which refuses a
+  tag that differs from the `version` in the four `package.json` files, runs the build, type check and tests,
+  and publishes a GitHub Release with the dashboard archive, a `SHA256SUMS` file and notes grouped by
+  Conventional Commit type. `scripts/release.mts` holds the checks and the notes; see "Verifying a release" in
+  `SECURITY.md`.
 - Archive a generated audit pack (#580): `POST /api/assets/:id/audit-packs` stores the pack's
   exact JSON bytes (compressed) with its digest, period, author and time;
   `GET /api/assets/:id/audit-packs` lists them and `GET /api/assets/:id/audit-packs/:packId`
